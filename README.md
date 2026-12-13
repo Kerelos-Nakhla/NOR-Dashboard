@@ -13,12 +13,128 @@
 
 ---
 
-## 📌 Executive Overview
+## What this answers
+
+- How much of the 18.64B EGP contracted sales has been collected, what is overdue, and where the next milestone collections fall.
+- Which projects and unit mixes are selling, and at what pace, across the eight developments.
+- How collections split between the 10 partner banks and direct cash payment plans, and which channel carries more default exposure.
+
+## Data
+
+> **Data:** the dataset in this repository is a training dataset, not real NŌR data. The figures in this README and in the report are illustrative and do not represent actual NŌR financial or operational performance. This project is not affiliated with, endorsed by, or sponsored by NŌR.
+
+### 🏗️ Data Architecture & Star Schema
+
+The enterprise data model utilizes a multi-fact Galaxy Schema connecting contracts, milestone receivables, and commercial banks:
+
+- **Fact Tables:**
+  - `fact_sales` — Unit sales contracts, transaction dates, customer keys, project keys, contract values
+  - `fact_installments` — Milestone payment schedules, due dates, payment status, settlement values, bank IDs
+- **Dimension Tables:**
+  - `dim_project` — Development names, phases, locations, master project IDs
+  - `dim_unit` — Unit types (Apartments, Duplexes, Penthouses, Commercial), floor plans, gross areas
+  - `dim_customer` — Investor and resident profiles, national IDs, contact classifications
+  - `dim_bank` — Banking partners (National Bank of Egypt, CIB, Banque Misr, QNB Egypt, AAIB, Alex Bank, Banque du Caire, Credit Agricole Egypt, EGBANK, Housing & Development Bank)
+  - `dim_payment_plan` — Down payment ratios, milestone frequencies, grace periods
+  - `dim_date` — Financial calendar hierarchy, due month, quarter, maturity fiscal year
+
+#### 📐 Model Representation
+<p align="center">
+  <img src="./Dashboard%20Previews/Model.png" alt="NŌR Dashboard — Galaxy Schema Data Model" width="95%">
+</p>
+
+## Getting Started
+
+1. Open `NOR Development.pbix` in Power BI Desktop. The report was built with a recent Power BI Desktop version.
+2. The source workbooks are the `.xlsx` files in `Data/`. If Power BI asks for the source location, point it at that folder and refresh the model.
+3. `Dashboard Previews/` holds a screenshot of every report page, so the report can be followed without opening the file.
+
+What is in the repository: the `.pbix` report, the `Data/` workbooks (one table per file), the `Dashboard Previews/` screenshots, the `Assets/` images used in the report, and `sql/` with the SQL practice questions.
+
+### 🛠️ Tools & Technologies
+
+- 📊 **Power BI Desktop:** Multi-level financial reports, interactive project matrix, banking drill-downs
+- 📐 **DAX (Data Analysis Expressions):** 130+ dynamic measures for receivables, collection rates, aging, and variance intelligence
+- 🗄️ **Power BI Project (PBIP) & TMDL:** Source-control ready tabular model definition language
+- ⚡ **Power Query (M):** Multi-table staging, installment reconciliation, data normalization
+- 🏗️ **Data Architecture:** Galaxy Schema with dual shared dimensions across sales and installments
+
+## Dashboard Preview
+
+### 🖼️ Dashboard Visual Tour & Storytelling
+
+#### 1. Landing Page
+<p align="center">
+  <img src="./Dashboard%20Previews/Landing%20Page.png" alt="NŌR Dashboard — Landing" width="95%">
+</p>
+
+#### 2. Global Summary (View 1)
+<p align="center">
+  <img src="./Dashboard%20Previews/1-%20Global%20Summary%20Page.png" alt="NŌR Dashboard — 1 - Global Summary" width="95%">
+</p>
+
+#### 3. Global Summary (View 2)
+<p align="center">
+  <img src="./Dashboard%20Previews/2-%20Global%20Summary%20Page.png" alt="NŌR Dashboard — 2 - Global Summary" width="95%">
+</p>
+
+#### 4. Summary by Date & Collection Aging
+<p align="center">
+  <img src="./Dashboard%20Previews/Summary%20By%20Date%20Page.png" alt="NŌR Dashboard — Summary By Date Page" width="95%">
+</p>
+
+#### 5. Project Portfolio Summary
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Summary.png" alt="NŌR Dashboard — Project Summary" width="95%">
+</p>
+
+#### 6. Project Installments & Cash Schedules
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Installments.png" alt="NŌR Dashboard — Project Installments" width="95%">
+</p>
+
+#### 7. Project Installments — Option 1
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Installments%20First%20Option%20.png" alt="NŌR Dashboard — Option 1" width="95%">
+</p>
+
+#### 8. Project Installments — Option 2
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Installment%20Second%20Option.png" alt="NŌR Dashboard — Option 2" width="95%">
+</p>
+
+#### 9. Project Summary by Bank
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Bank.png" alt="NŌR Dashboard — Project Summary by Bank" width="95%">
+</p>
+
+#### 10. Project Installments by Bank
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Installments%20By%20Bank.png" alt="NŌR Dashboard — Project Installment by Bank" width="95%">
+</p>
+
+#### 11. Project Summary by Cash
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Cash.png" alt="NŌR Dashboard — Project Summary by Cash" width="95%">
+</p>
+
+#### 12. Project Installments by Cash
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Installments%20By%20Cash.png" alt="NŌR Dashboard — Project Installment by Cash" width="95%">
+</p>
+
+#### 13. Project Summary by Bank Wise
+<p align="center">
+  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Bank%20Wise.png" alt="NŌR Dashboard — Bank Wise Summary" width="95%">
+</p>
+
+## Analysis
+
+### 📌 Executive Overview
+
 The **NŌR Real Estate Intelligence Dashboard** is an enterprise-grade financial analytics and sales tracking system built in Power BI. Modeling **8 flagship multi-tier developments** across Greater Cairo, Giza, and the North Coast, the system monitors **18.64B EGP** in contracted sales, tracks **21,616 installment milestones**, and provides actionable visibility into receivables, overdue collections, and banking clearance across **10 commercial banking partners**.
 
----
-
-## 📊 Portfolio Financial Summary & Core KPIs
+### 📊 Portfolio Financial Summary & Core KPIs
 
 | Metric | Portfolio Value | Description / Business Impact |
 | :--- | :--- | :--- |
@@ -32,9 +148,7 @@ The **NŌR Real Estate Intelligence Dashboard** is an enterprise-grade financial
 | **Installment Milestones** | **21,616 Milestones** | 12,241 Paid (56.6%), 1,381 Overdue (6.4%), 7,994 Future (37.0%) |
 | **Average Milestone Density** | **7.00 Payments / Unit** | Average installment schedule length across financing plans |
 
----
-
-## 📈 Project-Level Performance & Receivables Breakdown
+### 📈 Project-Level Performance & Receivables Breakdown
 
 The portfolio spans 8 major developments with distinct sales velocities, ticket sizes, and cash flow profiles:
 
@@ -49,9 +163,7 @@ The portfolio spans 8 major developments with distinct sales velocities, ticket 
 | **Degla Palms 6 October** | 6th of October, Giza | 23,928 | 279 | 1.2% | 1,309.5M | 516.0M | 81.7M | 711.8M | **86.3%** |
 | **Zahra North Coast** | Sidi Abdel Rahman, Alex | 25,132 | 20 | 0.1% | 145.4M | 118.0M | 27.4M | 0.0M | **81.2%** |
 
----
-
-## 💡 In-Depth Financial Analysis & Key Insights
+### 💡 In-Depth Financial Analysis & Key Insights
 
 1. **High Invoiced Collection Efficiency (92.0%):**
    Matured installments show strong realization across mature Cairo projects (Skyline at 96.3%, Crystal Plaza at 95.9%, and One Kattameya at 95.1%), indicating high customer compliance on prime developments.
@@ -62,13 +174,11 @@ The portfolio spans 8 major developments with distinct sales velocities, ticket 
 4. **Future Cash Flow Realization (4.41B EGP Pipeline):**
    With 7,994 unbilled future milestones totaling 4.41B EGP, Rihana (1.25B EGP) and Lake Front 6 (1.10B EGP) represent the primary medium-term cash generators.
 
----
-
-## 📐 Key DAX Measures & Formula Reference
+### 📐 Key DAX Measures & Formula Reference
 
 The semantic model contains over **130 DAX measures** organized across calculation tables (`global_summary`, `collection_by_date_summary`, `8 Projects`, and `HTML Visuals`).
 
-### 1. Global Portfolio Invoicing & Receivables
+#### 1. Global Portfolio Invoicing & Receivables
 Tracks matured receivables, cleared cash, and outstanding balances across the portfolio:
 
 ```dax
@@ -103,7 +213,7 @@ SUM(dim_project[adopted_total_units])
 COUNTROWS(fact_sales)
 ```
 
-### 2. Multi-Channel Segmentation (Bank Facilities vs. Direct Cash)
+#### 2. Multi-Channel Segmentation (Bank Facilities vs. Direct Cash)
 Differentiates commercial banking debt service from direct developer cash installments:
 
 ```dax
@@ -122,7 +232,7 @@ SUMX(
 )
 ```
 
-### 3. Project-Specific Milestone Intelligence (104 Measures Across 8 Projects)
+#### 3. Project-Specific Milestone Intelligence (104 Measures Across 8 Projects)
 Evaluates milestone collection efficiency per development (sample for Crystal Plaza Maadi and Skyline):
 
 ```dax
@@ -160,7 +270,7 @@ Total Invoice Amount Crystal Plaza Maadi =
 [Collected Amount Crystal Plaza Maadi] + [Outstanding Amount Crystal Plaza Maadi]
 ```
 
-### 4. Dynamic Time Intelligence & Period-Over-Period Tracking
+#### 4. Dynamic Time Intelligence & Period-Over-Period Tracking
 Computes period movements without rigid calendar limits:
 
 ```dax
@@ -198,115 +308,33 @@ CALCULATE(
 )
 ```
 
----
+### 🎯 Business Problem & Objectives
 
-## 🎯 Business Problem & Objectives
 1. 📈 **Cash Flow Predictability:** Milestone-by-milestone visibility into projected collections, overdue installments, and future liquidity.
 2. 🏦 **Commercial Banking Channel Optimization:** Monitor clearance cycles, transaction volumes, and collection distributions across 10 partner banks.
 3. 🏢 **Project Sales Velocity & Unit Mix:** Track absorption rates, sold inventory, and pricing performance across developments.
 4. 💳 **Payment Plan Risk Assessment:** Compare structured bank financing vs. direct cash installment structures to mitigate customer default exposure.
 
----
+## SQL
 
-## 🖼️ Dashboard Visual Tour & Storytelling
+The SQL side of this project is being added. `sql/README.md` tracks the five questions below as a checklist and `sql/queries.sql` will hold the queries. Nothing has been written there yet, so no query results are published for these questions.
 
-### 1. Landing Page
-<p align="center">
-  <img src="./Dashboard%20Previews/Landing%20Page.png" alt="NŌR Dashboard — Landing" width="95%">
-</p>
+The schema is the set of workbooks in `Data/`, one table per file. Load them into any SQL engine (DuckDB, SQLite, SQL Server, PostgreSQL) to run the queries.
 
-### 2. Global Summary (View 1)
-<p align="center">
-  <img src="./Dashboard%20Previews/1-%20Global%20Summary%20Page.png" alt="NŌR Dashboard — 1 - Global Summary" width="95%">
-</p>
+1. For each project, rank customers by unpaid installment amount and return the top 3 per project (`ROW_NUMBER` over `fact_installments` joined to `dim_project` and `dim_customer`).
+2. Monthly collection rate (paid amount divided by due amount) per bank, with the change against the previous month (`LAG`), using `fact_installments`, `dim_bank` and `dim_date`.
+3. For each project, split installment amount by `installment_status` and rank projects by unpaid amount (`RANK()`), so collection risk can be compared across the eight developments.
+4. Data-quality check: `fact_installments` rows whose `unit_key` is missing from `dim_unit`, and `fact_sales` rows with no matching installment records at all.
+5. Payment-plan comparison: the share of contracted value collected under bank facilities versus direct cash (`dim_payment_plan`, `dim_bank`), per project.
 
-### 3. Global Summary (View 2)
-<p align="center">
-  <img src="./Dashboard%20Previews/2-%20Global%20Summary%20Page.png" alt="NŌR Dashboard — 2 - Global Summary" width="95%">
-</p>
+## Notes and limitations
 
-### 4. Summary by Date & Collection Aging
-<p align="center">
-  <img src="./Dashboard%20Previews/Summary%20By%20Date%20Page.png" alt="NŌR Dashboard — Summary By Date Page" width="95%">
-</p>
+- Every figure in this README is computed from the training dataset in `Data/`. Treat the numbers as an illustration of the analysis, not as a report on the real organisation.
+- The screenshots in `Dashboard Previews/` are static. Interactivity (slicers, drill-through, tooltips) needs the `.pbix` file opened in Power BI Desktop.
+- The SQL section is a plan, not a result. The five questions are listed so the queries can be reviewed as they are written.
+- Bands, tiers and segments used in the report are fields defined in the dataset, not external industry benchmarks.
 
-### 5. Project Portfolio Summary
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Summary.png" alt="NŌR Dashboard — Project Summary" width="95%">
-</p>
+### 📜 License & Author
 
-### 6. Project Installments & Cash Schedules
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Installments.png" alt="NŌR Dashboard — Project Installments" width="95%">
-</p>
-
-### 7. Project Installments — Option 1
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Installments%20First%20Option%20.png" alt="NŌR Dashboard — Option 1" width="95%">
-</p>
-
-### 8. Project Installments — Option 2
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Installment%20Second%20Option.png" alt="NŌR Dashboard — Option 2" width="95%">
-</p>
-
-### 9. Project Summary by Bank
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Bank.png" alt="NŌR Dashboard — Project Summary by Bank" width="95%">
-</p>
-
-### 10. Project Installments by Bank
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Installments%20By%20Bank.png" alt="NŌR Dashboard — Project Installment by Bank" width="95%">
-</p>
-
-### 11. Project Summary by Cash
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Cash.png" alt="NŌR Dashboard — Project Summary by Cash" width="95%">
-</p>
-
-### 12. Project Installments by Cash
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Installments%20By%20Cash.png" alt="NŌR Dashboard — Project Installment by Cash" width="95%">
-</p>
-
-### 13. Project Summary by Bank Wise
-<p align="center">
-  <img src="./Dashboard%20Previews/Project%20Summary%20By%20Bank%20Wise.png" alt="NŌR Dashboard — Bank Wise Summary" width="95%">
-</p>
-
----
-
-## 🏗️ Data Architecture & Star Schema
-The enterprise data model utilizes a multi-fact Galaxy Schema connecting contracts, milestone receivables, and commercial banks:
-
-- **Fact Tables:**
-  - `fact_sales` — Unit sales contracts, transaction dates, customer keys, project keys, contract values
-  - `fact_installments` — Milestone payment schedules, due dates, payment status, settlement values, bank IDs
-- **Dimension Tables:**
-  - `dim_project` — Development names, phases, locations, master project IDs
-  - `dim_unit` — Unit types (Apartments, Duplexes, Penthouses, Commercial), floor plans, gross areas
-  - `dim_customer` — Investor and resident profiles, national IDs, contact classifications
-  - `dim_bank` — Banking partners (National Bank of Egypt, CIB, Banque Misr, QNB Egypt, AAIB, Alex Bank, Banque du Caire, Credit Agricole Egypt, EGBANK, Housing & Development Bank)
-  - `dim_payment_plan` — Down payment ratios, milestone frequencies, grace periods
-  - `dim_date` — Financial calendar hierarchy, due month, quarter, maturity fiscal year
-
-### 📐 Model Representation
-<p align="center">
-  <img src="./Dashboard%20Previews/Model.png" alt="NŌR Dashboard — Galaxy Schema Data Model" width="95%">
-</p>
-
----
-
-## 🛠️ Tools & Technologies
-- 📊 **Power BI Desktop:** Multi-level financial reports, interactive project matrix, banking drill-downs
-- 📐 **DAX (Data Analysis Expressions):** 130+ dynamic measures for receivables, collection rates, aging, and variance intelligence
-- 🗄️ **Power BI Project (PBIP) & TMDL:** Source-control ready tabular model definition language
-- ⚡ **Power Query (M):** Multi-table staging, installment reconciliation, data normalization
-- 🏗️ **Data Architecture:** Galaxy Schema with dual shared dimensions across sales and installments
-
----
-
-## 📜 License & Author
 - **Author:** Kerelos Nakhla ([GitHub](https://github.com/Kerelos-Nakhla))
 - **License:** MIT License
