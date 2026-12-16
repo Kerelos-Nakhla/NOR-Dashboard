@@ -38,11 +38,6 @@ The enterprise data model utilizes a multi-fact Galaxy Schema connecting contrac
   - `dim_payment_plan` — Down payment ratios, milestone frequencies, grace periods
   - `dim_date` — Financial calendar hierarchy, due month, quarter, maturity fiscal year
 
-#### 📐 Model Representation
-<p align="center">
-  <img src="./Dashboard%20Previews/Model.png" alt="NŌR Dashboard — Galaxy Schema Data Model" width="95%">
-</p>
-
 ## Getting Started
 
 1. Open `NOR Development.pbix` in Power BI Desktop. The report was built with a recent Power BI Desktop version.
@@ -66,6 +61,11 @@ What is in the repository: the `.pbix` report, the `Data/` workbooks (one table 
 #### 1. Landing Page
 <p align="center">
   <img src="./Dashboard%20Previews/Landing%20Page.png" alt="NŌR Dashboard — Landing" width="95%">
+</p>
+
+#### 📐 Model Representation
+<p align="center">
+  <img src="./Dashboard%20Previews/Model.png" alt="NŌR Dashboard — Galaxy Schema Data Model" width="95%">
 </p>
 
 #### 2. Global Summary (View 1)
